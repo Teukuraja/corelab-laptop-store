@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { FlaptopWordmark } from "@/components/layout/Logo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { NUM } from "@/lib/format";
@@ -43,13 +44,12 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       <aside className="hidden border-r bg-card lg:block">
         <div className="sticky top-0 flex h-screen flex-col p-4">
           <div className="flex items-center gap-2 px-2 py-2">
-            <span className="flex size-6 items-center justify-center rounded-md bg-primary text-[11px] font-bold text-primary-foreground">
-              C
-            </span>
-            <span className="font-semibold tracking-tight">CoreLab</span>
-            <span className="rounded border px-1.5 py-0.5 text-[10px] text-muted-foreground">
-              CMS
-            </span>
+            <Link href="/admin" aria-label="FLAPTOP CMS" className="inline-flex items-center gap-2">
+              <FlaptopWordmark className="text-[20px]" />
+              <span className="rounded border px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                CMS
+              </span>
+            </Link>
           </div>
           <nav className="mt-6 flex flex-col gap-0.5" aria-label="Navigasi admin">
             <p className="px-2 pb-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -91,7 +91,16 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       <div className="min-w-0">
         <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur-md">
           <div className="flex h-14 items-center justify-between gap-2 px-4 sm:px-8">
-            <span className="font-semibold tracking-tight lg:hidden">CoreLab CMS</span>
+            <Link
+              href="/admin"
+              aria-label="FLAPTOP CMS"
+              className="inline-flex items-center gap-2 lg:hidden"
+            >
+              <FlaptopWordmark className="text-[19px]" />
+              <span className="rounded border px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                CMS
+              </span>
+            </Link>
             <span className="hidden text-sm text-muted-foreground lg:block">Panel Admin</span>
             <div className="flex items-center gap-1">
               <ThemeToggle />

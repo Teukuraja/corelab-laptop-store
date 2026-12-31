@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { GitCompareArrows, Heart, Menu, Search, Settings2, ShoppingBag } from "lucide-react";
 
 import { CommandPalette } from "@/components/layout/CommandPalette";
+import { Logo } from "@/components/layout/Logo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,16 +41,7 @@ function Count({ value }: { value: number }) {
   );
 }
 
-export function Logo({ className }: { className?: string }) {
-  return (
-    <Link href="/" className={cn("flex items-center gap-2 font-semibold tracking-tight", className)}>
-      <span className="flex size-6 items-center justify-center rounded-md bg-primary text-[11px] font-bold text-primary-foreground">
-        C
-      </span>
-      CoreLab
-    </Link>
-  );
-}
+export { Logo };
 
 export function Navbar() {
   const { siteSettings, wishlist, compare, cartCount, setCartOpen } = useStore();
