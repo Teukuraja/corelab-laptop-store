@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { GitCompareArrows, Heart, Menu, Search, Settings2, ShoppingBag } from "lucide-react";
+import { GitCompareArrows, Heart, Menu, Search, ShoppingBag } from "lucide-react";
 
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Logo } from "@/components/layout/Logo";
@@ -107,11 +107,6 @@ export function Navbar() {
             >
               <Search />
             </Button>
-            <Button variant="ghost" size="icon" asChild className="hidden sm:inline-flex">
-              <Link href="/admin" aria-label="Admin CMS" title="Admin CMS">
-                <Settings2 />
-              </Link>
-            </Button>
             <ThemeToggle />
             <Button variant="ghost" size="icon" asChild className="relative hidden sm:inline-flex">
               <Link href="/favorit" aria-label={`Favorit, ${wishlist.length} produk`}>
@@ -135,6 +130,12 @@ export function Navbar() {
               <ShoppingBag />
               <Count value={cartCount} />
             </Button>
+            <Link
+              href="/panel-flaptop"
+              className="ml-1.5 hidden h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-border bg-card px-3.5 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-accent focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring dark:border-white/12 dark:hover:border-white/20 lg:inline-flex"
+            >
+              Login Admin
+            </Link>
 
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>
@@ -163,13 +164,15 @@ export function Navbar() {
                   >
                     Favorit <span className={cn("text-muted-foreground", NUM)}>{wishlist.length}</span>
                   </Link>
-                  <Link
-                    href="/admin"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2 py-3 text-sm text-muted-foreground"
-                  >
-                    <Settings2 className="size-4" /> Admin CMS
-                  </Link>
+                  <div className="mt-4 pt-2">
+                    <Link
+                      href="/panel-flaptop"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex h-10 w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent dark:border-white/12 dark:hover:border-white/20"
+                    >
+                      Login Admin
+                    </Link>
+                  </div>
                 </nav>
               </SheetContent>
             </Sheet>

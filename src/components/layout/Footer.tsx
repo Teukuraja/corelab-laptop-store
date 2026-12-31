@@ -66,11 +66,6 @@ export function Footer() {
                 Favorit Saya
               </Link>
             </li>
-            <li>
-              <Link href="/admin" className="hover:text-foreground">
-                Admin CMS
-              </Link>
-            </li>
           </ul>
         </div>
         <div>
