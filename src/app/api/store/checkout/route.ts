@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { mapCoupon, mapOrder, mapProduct } from "@/lib/cms-mapper";
 import {
+  NO_STORE_HEADERS,
   apiError,
   fetchStorefrontSnapshot,
   getPayloadClient,
@@ -11,6 +12,8 @@ import {
 } from "@/lib/cms-server";
 import { evaluateCoupon, shippingCost } from "@/lib/format";
 import { COURIERS, PAYMENT_METHODS } from "@/lib/store-config";
+
+export const dynamic = "force-dynamic";
 
 const checkoutSchema = z.object({
   customer: z.object({
@@ -175,7 +178,7 @@ export async function POST(request: Request) {
 
     const order = mapOrder(created as unknown as Record<string, unknown>);
     const snapshot = await fetchStorefrontSnapshot(payload);
-    return NextResponse.json({ order, snapshot }, { status: 201 });
+    return NextResponse.json({ order, snapshot }, { status: 201, headers: NO_STORE_HEADERS });
   } catch (err) {
     return apiError(err, "Gagal memproses pesanan.");
   }

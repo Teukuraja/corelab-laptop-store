@@ -106,13 +106,13 @@ export function AdminLayout({
                 {userEmail}
               </p>
             )}
-            <Link
+            <a
               href="/cms"
               className="flex items-center justify-between rounded-md px-2 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               <span>Database Lanjutan (CMS)</span>
               <ExternalLink className="size-3.5 shrink-0" />
-            </Link>
+            </a>
             <button
               type="button"
               onClick={() => void handleLogout()}
@@ -181,13 +181,13 @@ export function AdminLayout({
                 </Link>
               );
             })}
-            <Link
+            <a
               href="/cms"
               className="flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs text-muted-foreground"
             >
               <ExternalLink className="size-3.5" />
               Database Lanjutan (CMS)
-            </Link>
+            </a>
           </nav>
         </header>
         <main className="px-4 py-8 sm:px-8">{children}</main>

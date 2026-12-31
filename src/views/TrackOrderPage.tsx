@@ -58,7 +58,7 @@ export function TrackOrderPage({
         <Input
           value={input}
           onChange={(e) => setInput(e.target.value.toUpperCase())}
-          placeholder="Contoh: CL-2026-1001"
+          placeholder="Contoh: FL-2027-1005"
           aria-label="Kode pesanan"
           className={cn("h-11 bg-card uppercase", NUM)}
         />
@@ -69,7 +69,7 @@ export function TrackOrderPage({
 
       {!kode && (
         <p className={cn("mt-4 text-sm text-muted-foreground", NUM)}>
-          Coba kode contoh CL-2026-1001, CL-2026-1002, atau kode dari checkout Anda.
+          Masukkan kode pesanan Anda (misal FL-2027-1005 atau CL-2026-1001).
         </p>
       )}
 

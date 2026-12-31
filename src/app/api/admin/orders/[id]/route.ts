@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { mapOrder } from "@/lib/cms-mapper";
 import {
+  NO_STORE_HEADERS,
   apiError,
   assertAdminApiAuth,
   fetchAdminSnapshot,
@@ -11,6 +12,8 @@ import {
   toNumericId,
 } from "@/lib/cms-server";
 import { ORDER_STATUSES } from "@/lib/store-config";
+
+export const dynamic = "force-dynamic";
 
 const updateOrderSchema = z.object({
   status: z.enum(ORDER_STATUSES).optional(),
@@ -64,10 +67,13 @@ export async function PATCH(
 
     revalidateStoreAndAdmin();
     const snapshot = await fetchAdminSnapshot(payload);
-    return NextResponse.json({
-      order: mapOrder(updated as unknown as Record<string, unknown>),
-      products: snapshot.products,
-    });
+    return NextResponse.json(
+      {
+        order: mapOrder(updated as unknown as Record<string, unknown>),
+        products: snapshot.products,
+      },
+      { headers: NO_STORE_HEADERS },
+    );
   } catch (err) {
     return apiError(err, "Gagal memperbarui pesanan.");
   }

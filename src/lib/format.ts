@@ -323,13 +323,26 @@ export function shippingCost(subtotalAfterDiscount: number, courierCost: number)
 
 /* ------------------------------ Pesanan ------------------------------ */
 
-/** Kode berikutnya dengan pola CL-2026-XXXX. */
-export function nextOrderCode(orders: Pick<Order, "orderCode">[]): string {
+/** Tahun berjalan (WIB / Asia/Jakarta) untuk prefix kode pesanan FL-{TAHUN}-XXXX. */
+export function currentOrderYear(now: Date = new Date()): number {
+  const formatted = new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    timeZone: "Asia/Jakarta",
+  }).format(now);
+  const parsed = Number.parseInt(formatted, 10);
+  return Number.isFinite(parsed) ? parsed : now.getFullYear();
+}
+
+/** Kode berikutnya dengan pola dinamis FL-{TAHUN_SEKARANG}-XXXX (melanjutkan nomor urut terbesar). */
+export function nextOrderCode(
+  orders: Pick<Order, "orderCode">[],
+  year: number = currentOrderYear(),
+): string {
   const max = orders.reduce((m, o) => {
     const n = Number.parseInt(o.orderCode.split("-").pop() ?? "", 10);
     return Number.isFinite(n) ? Math.max(m, n) : m;
   }, 1000);
-  return `CL-2026-${String(max + 1).padStart(4, "0")}`;
+  return `FL-${year}-${String(max + 1).padStart(4, "0")}`;
 }
 
 /** Omzet: semua pesanan kecuali yang dibatalkan. */

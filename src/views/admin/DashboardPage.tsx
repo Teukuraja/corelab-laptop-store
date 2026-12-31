@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertTriangle, Banknote, Package, ReceiptText } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -18,8 +18,17 @@ const dayLabel = (d: Date) =>
   new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" }).format(d);
 
 export function DashboardPage() {
-  const { orders, products, hydrated } = useStore();
+  const { orders, products, hydrated, refreshAdminSnapshot } = useStore();
   const [nowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    void refreshAdminSnapshot();
+    const onFocus = () => {
+      void refreshAdminSnapshot();
+    };
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, [refreshAdminSnapshot]);
   const active = products.filter((p) => p.status === "published");
   const lowStock = products
     .flatMap((p) => p.variants.map((v) => ({ product: p, variant: v })))

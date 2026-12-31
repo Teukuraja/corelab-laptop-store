@@ -211,8 +211,9 @@ export interface StoreContextValue extends CmsDataSnapshot, ClientState {
   removeFromCart: (productId: string, variantId: string) => void;
   applyCoupon: (code: string) => boolean;
   removeCoupon: () => void;
-  placeOrder: (input: CheckoutInput) => Promise<Order | null>;
+  placeOrder: (input: CheckoutInput, onError?: (message: string) => void) => Promise<Order | null>;
   lookupOrder: (code: string) => Promise<Order | null>;
+  refreshAdminSnapshot: () => Promise<boolean>;
 
   toggleWishlist: (productId: string) => void;
   toggleCompare: (productId: string) => void;
@@ -431,15 +432,18 @@ export function StoreProvider({
   }, []);
 
   const placeOrder = useCallback(
-    async (input: CheckoutInput): Promise<Order | null> => {
+    async (input: CheckoutInput, onError?: (message: string) => void): Promise<Order | null> => {
       if (derived.cartLines.length === 0) {
-        toast.error("Keranjang masih kosong.");
+        const msg = "Keranjang masih kosong.";
+        toast.error(msg);
+        onError?.(msg);
         return null;
       }
       try {
         const res = await fetch("/api/store/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          cache: "no-store",
           body: JSON.stringify({
             customer: input.customer,
             courier: input.courier,
@@ -449,7 +453,9 @@ export function StoreProvider({
           }),
         });
         if (!res.ok) {
-          toast.error(await readErrorMessage(res, "Gagal membuat pesanan."));
+          const msg = await readErrorMessage(res, "Gagal membuat pesanan.");
+          toast.error(msg);
+          onError?.(msg);
           return null;
         }
         const data = (await res.json()) as { order: Order; snapshot?: CmsDataSnapshot };
@@ -463,7 +469,9 @@ export function StoreProvider({
         router.refresh();
         return data.order;
       } catch {
-        toast.error("Gagal terhubung ke server. Coba lagi.");
+        const msg = "Gagal terhubung ke server. Periksa koneksi Anda lalu coba lagi.";
+        toast.error(msg);
+        onError?.(msg);
         return null;
       }
     },
@@ -474,7 +482,7 @@ export function StoreProvider({
     const clean = code.trim().toUpperCase();
     if (!clean) return null;
     try {
-      const res = await fetch(`/api/store/orders/${encodeURIComponent(clean)}`, {
+      const res = await fetch(`/api/store/orders/${encodeURIComponent(clean)}?_t=${Date.now()}`, {
         cache: "no-store",
       });
       if (!res.ok) return null;
@@ -484,6 +492,21 @@ export function StoreProvider({
       return null;
     }
   }, []);
+
+  const refreshAdminSnapshot = useCallback(async (): Promise<boolean> => {
+    try {
+      const res = await fetch(`/api/admin/snapshot?_t=${Date.now()}`, {
+        cache: "no-store",
+        credentials: "include",
+      });
+      if (!res.ok) return false;
+      const snapshot = (await res.json()) as CmsDataSnapshot;
+      setCms(() => snapshot);
+      return true;
+    } catch {
+      return false;
+    }
+  }, [setCms]);
 
   const toggleWishlist = useCallback(
     (productId: string) => {
@@ -1091,6 +1114,7 @@ export function StoreProvider({
       removeCoupon,
       placeOrder,
       lookupOrder,
+      refreshAdminSnapshot,
       toggleWishlist,
       toggleCompare,
       setCompareSlot,
@@ -1135,6 +1159,7 @@ export function StoreProvider({
       removeCoupon,
       placeOrder,
       lookupOrder,
+      refreshAdminSnapshot,
       toggleWishlist,
       toggleCompare,
       setCompareSlot,

@@ -4,6 +4,7 @@ import { createSeedData } from "@/data/seed-data";
 import {
   buildCompareRows,
   buildExportPayload,
+  currentOrderYear,
   evaluateCoupon,
   filterProducts,
   formatRupiah,
@@ -104,8 +105,9 @@ describe("perbandingan", () => {
 });
 
 describe("pesanan", () => {
-  it("membuat kode berikutnya CL-2026-1005", () => {
-    expect(nextOrderCode(data.orders)).toBe("CL-2026-1005");
+  it("membuat kode berikutnya FL-{TAHUN_SEKARANG}-1005 secara dinamis", () => {
+    expect(nextOrderCode(data.orders, 2027)).toBe("FL-2027-1005");
+    expect(nextOrderCode(data.orders)).toBe(`FL-${currentOrderYear()}-1005`);
   });
   it("gratis ongkir di atas Rp 15.000.000", () => {
     expect(shippingCost(15_000_000, 85_000)).toBe(0);

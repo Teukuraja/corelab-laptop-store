@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { fetchSiteSettings, findOrderByCode } from "@/lib/cms-server";
 import { TrackOrderPage } from "@/views/TrackOrderPage";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await fetchSiteSettings();
   const brand = settings.brandName || "FLAPTOP";

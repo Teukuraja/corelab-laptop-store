@@ -74,12 +74,14 @@ export function CheckoutModal() {
   const [courierId, setCourierId] = useState<string>(COURIERS[0].id);
   const [payment, setPayment] = useState<string>(PAYMENT_METHODS[0]);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [done, setDone] = useState<Order | null>(null);
 
   const handleOpenChange = (open: boolean) => {
     if (!open) {
       setDone(null);
       setErrors({});
+      setSubmitError(null);
       setSubmitting(false);
     }
     setCheckoutOpen(open);
@@ -100,19 +102,23 @@ export function CheckoutModal() {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
     const notes = form.notes.trim();
+    setSubmitError(null);
     setSubmitting(true);
-    const order = await placeOrder({
-      customer: {
-        name: form.name.trim(),
-        phone: form.phone.trim(),
-        email: form.email.trim(),
-        address: form.address.trim(),
-        city: form.city.trim(),
-        ...(notes ? { notes } : {}),
+    const order = await placeOrder(
+      {
+        customer: {
+          name: form.name.trim(),
+          phone: form.phone.trim(),
+          email: form.email.trim(),
+          address: form.address.trim(),
+          city: form.city.trim(),
+          ...(notes ? { notes } : {}),
+        },
+        courier: { courier: courier.courier, service: courier.service, cost: courier.cost },
+        paymentMethod: payment,
       },
-      courier: { courier: courier.courier, service: courier.service, cost: courier.cost },
-      paymentMethod: payment,
-    });
+      (msg) => setSubmitError(msg),
+    );
     setSubmitting(false);
     if (order) {
       setDone(order);
@@ -297,6 +303,14 @@ export function CheckoutModal() {
                   <dd>{formatRupiah(total)}</dd>
                 </div>
               </dl>
+              {submitError && (
+                <p
+                  role="alert"
+                  className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+                >
+                  {submitError}
+                </p>
+              )}
               <Button
                 type="submit"
                 size="lg"

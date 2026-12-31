@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Eye, Search } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Eye, RefreshCw, Search } from "lucide-react";
 
 import { AdminHeader, OrderPill, Panel, TableWrap, td, th } from "@/components/admin/AdminLayout";
 import { ProductImage } from "@/components/storefront/ProductImage";
@@ -52,10 +52,36 @@ function StatusSelect({ order, className }: { order: Order; className?: string }
 }
 
 export function OrdersPage() {
-  const { orders, updateOrderStatus } = useStore();
+  const { orders, updateOrderStatus, refreshAdminSnapshot } = useStore();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("semua");
   const [detailId, setDetailId] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await refreshAdminSnapshot();
+    setRefreshing(false);
+  }, [refreshAdminSnapshot]);
+
+  useEffect(() => {
+    void refreshAdminSnapshot();
+    const onFocus = () => {
+      void refreshAdminSnapshot();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        void refreshAdminSnapshot();
+      }
+    };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [refreshAdminSnapshot]);
+
   const detail = orders.find((o) => o.id === detailId);
   const [trackingState, setTrackingState] = useState<{
     orderId: string;
@@ -86,8 +112,19 @@ export function OrdersPage() {
     <>
       <AdminHeader
         title="Pesanan"
-        description="Semua pesanan, termasuk checkout baru dari toko. Perubahan status & resi langsung terlihat di Lacak Pesanan."
-      />
+        description="Semua pesanan real-time dari Neon DB, termasuk checkout baru dari toko. Perubahan status & resi langsung terlihat di Lacak Pesanan."
+      >
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={refreshing}
+          onClick={() => void handleRefresh()}
+        >
+          <RefreshCw className={cn("size-4", refreshing && "animate-spin")} />
+          {refreshing ? "Memuat…" : "Muat Ulang"}
+        </Button>
+      </AdminHeader>
       <Panel>
         <div className="flex flex-col gap-2 border-b p-4 sm:flex-row">
           <div className="relative flex-1">

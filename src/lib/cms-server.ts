@@ -20,6 +20,12 @@ import type { Order, Product, SiteSettings } from "@/types/cms";
 
 type GenericDoc = Record<string, unknown>;
 
+/** Header anti-cache untuk endpoint snapshot & order agar data selalu real-time dari Neon DB. */
+export const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+  Pragma: "no-cache",
+} as const;
+
 export async function getPayloadClient(): Promise<Payload> {
   return getPayload({ config });
 }
@@ -137,6 +143,7 @@ export function toNumericId(raw: string | number): number | null {
 /** Revalidasi seluruh halaman Storefront, layout metadata, & Custom Admin setelah mutasi DB. */
 export function revalidateStoreAndAdmin(extraSlug?: string) {
   revalidatePath("/", "layout");
+  revalidatePath("/cms", "layout");
   const paths = [
     "/",
     "/katalog",

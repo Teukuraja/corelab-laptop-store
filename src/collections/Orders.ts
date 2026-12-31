@@ -32,7 +32,7 @@ function extractRelId(rel: unknown): string | number | null {
 }
 
 function generateTrackingNumber(courier: string): string {
-  const prefix = courier.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase() || "CLB";
+  const prefix = courier.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase() || "FLP";
   return `${prefix}${Date.now().toString().slice(-10)}`;
 }
 
@@ -65,6 +65,7 @@ async function adjustStockForOrder(
           collection: "products",
           id: entry.productRef,
           depth: 0,
+          overrideAccess: true,
           req,
         })) as unknown as { id: string | number; variants?: ProductVariantRow[] };
       } else if (entry.slug) {
@@ -73,6 +74,7 @@ async function adjustStockForOrder(
           where: { slug: { equals: entry.slug } },
           limit: 1,
           depth: 0,
+          overrideAccess: true,
           req,
         });
         productDoc = (res.docs[0] as unknown as { id: string | number; variants?: ProductVariantRow[] }) ?? null;
@@ -99,6 +101,7 @@ async function adjustStockForOrder(
           collection: "products",
           id: productDoc.id,
           data: { variants: updatedVariants },
+          overrideAccess: true,
           req,
           context: { skipProductSync: true },
         });
@@ -126,9 +129,11 @@ export const Orders: CollectionConfig = {
         if (operation === "create" && !data.orderCode) {
           const existing = await req.payload.find({
             collection: "orders",
-            sort: "-orderCode",
-            limit: 100,
+            sort: "-createdAt",
+            limit: 1000,
+            pagination: false,
             depth: 0,
+            overrideAccess: true,
             req,
           });
           const codes = (existing.docs as Array<{ orderCode?: string }>).map((d) => ({
@@ -148,7 +153,7 @@ export const Orders: CollectionConfig = {
         const needsTracking =
           (status === "shipped" || status === "completed") && !shipping.trackingNumber;
         if (needsTracking) {
-          shipping.trackingNumber = generateTrackingNumber(String(shipping.courier ?? "CLB"));
+          shipping.trackingNumber = generateTrackingNumber(String(shipping.courier ?? "FLP"));
           next.shipping = shipping;
         }
         return next;
