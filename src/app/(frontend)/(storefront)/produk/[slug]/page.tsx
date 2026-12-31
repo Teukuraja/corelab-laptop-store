@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { findPublishedProductBySlug } from "@/lib/cms-server";
+import { fetchSiteSettings, findPublishedProductBySlug } from "@/lib/cms-server";
 import { generateSeoMeta } from "@/lib/format";
 import { ProductDetailPage } from "@/views/ProductDetailPage";
 
@@ -10,14 +10,18 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const found = await findPublishedProductBySlug(slug);
+  const [found, settings] = await Promise.all([
+    findPublishedProductBySlug(slug),
+    fetchSiteSettings(),
+  ]);
+  const storeName = settings.brandName || "FLAPTOP";
   if (!found) {
     return {
-      title: "Detail Laptop — CoreLab",
-      description: "Spesifikasi, harga, dan ulasan laptop di CoreLab.",
+      title: `Detail Laptop — ${storeName}`,
+      description: `Spesifikasi, harga, dan ulasan laptop di ${storeName}.`,
     };
   }
-  const seo = generateSeoMeta(found.product, found.brandName);
+  const seo = generateSeoMeta(found.product, found.brandName, storeName);
   const ogImage = found.product.images[0]?.url;
   return {
     title: seo.title,

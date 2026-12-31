@@ -1,6 +1,6 @@
 import type { CpuSeries, GpuSeries, OrderStatus } from "@/types/cms";
 
-export const STORE_NAME = "CoreLab";
+export const STORE_NAME = "FLAPTOP";
 export const LOW_STOCK_THRESHOLD = 5;
 export const MAX_COMPARE = 3;
 /** Belanja di atas nilai ini bebas ongkos kirim. */

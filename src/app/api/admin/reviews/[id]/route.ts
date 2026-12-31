@@ -6,7 +6,7 @@ import {
   apiError,
   assertAdminApiAuth,
   fetchAdminSnapshot,
-  getCoreLabPayload,
+  getPayloadClient,
   revalidateStoreAndAdmin,
   toNumericId,
 } from "@/lib/cms-server";
@@ -30,7 +30,7 @@ export async function PATCH(
     const parsed = patchReviewSchema.safeParse(body);
     if (!parsed.success) return NextResponse.json({ error: "Data tidak valid." }, { status: 400 });
 
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     const updated = await payload.update({
       collection: "reviews",
       id: numId,
@@ -55,7 +55,7 @@ export async function DELETE(
     const numId = toNumericId(id);
     if (numId === null) return NextResponse.json({ error: "ID ulasan tidak valid." }, { status: 400 });
 
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     await payload.delete({ collection: "reviews", id: numId });
     revalidateStoreAndAdmin();
     const snapshot = await fetchAdminSnapshot(payload);

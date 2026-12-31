@@ -34,13 +34,13 @@ export default buildConfig({
       importMapFile: path.resolve(dirname, "app/(payload)/cms/importMap.js"),
     },
     meta: {
-      titleSuffix: " — CoreLab Payload CMS",
+      titleSuffix: " — FLAPTOP CMS",
     },
   },
   collections: [Users, Media, Brands, Categories, Products, Reviews, Coupons, Orders],
   globals: [SiteSettings],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || "corelab-dev-secret-change-in-env-local",
+  secret: process.env.PAYLOAD_SECRET || "flaptop-dev-secret-change-in-env-local",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },

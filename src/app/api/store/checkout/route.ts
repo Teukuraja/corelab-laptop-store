@@ -5,7 +5,7 @@ import { mapCoupon, mapOrder, mapProduct } from "@/lib/cms-mapper";
 import {
   apiError,
   fetchStorefrontSnapshot,
-  getCoreLabPayload,
+  getPayloadClient,
   revalidateStoreAndAdmin,
   toNumericId,
 } from "@/lib/cms-server";
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
       ? input.paymentMethod
       : PAYMENT_METHODS[0];
 
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     const [productsRes, couponsRes] = await Promise.all([
       payload.find({
         collection: "products",

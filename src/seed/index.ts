@@ -51,22 +51,26 @@ async function seed() {
   const { default: config } = await import("@payload-config");
   const payload = await getPayload({ config });
 
-  console.log("=== CoreLab Payload Seed ===");
+  console.log("=== FLAPTOP Payload Seed ===");
   console.log(`Vercel Blob aktif : ${Boolean(process.env.BLOB_READ_WRITE_TOKEN)}`);
   console.log(`Mode reset        : ${reset}`);
   console.log(`Replace media     : ${replaceMedia}\n`);
 
-  // 1. Admin user awal untuk login /cms
-  const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@corelab.id";
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD || "CoreLabAdmin2026!";
+  // 1. Admin user awal untuk login /panel-flaptop/login & /cms
+  const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@flaptop.store";
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD?.trim();
   const existingUsers = await payload.find({ collection: "users", limit: 1 });
   if (existingUsers.totalDocs === 0) {
+    if (!adminPassword) {
+      console.error("ERROR: SEED_ADMIN_PASSWORD belum diisi di .env.local untuk membuat admin awal.");
+      process.exit(1);
+    }
     await payload.create({
       collection: "users",
       data: {
         email: adminEmail,
         password: adminPassword,
-        name: "Admin CoreLab",
+        name: "Admin FLAPTOP",
         role: "admin",
       },
     });
@@ -492,6 +496,19 @@ async function seed() {
     await payload.updateGlobal({
       slug: "site-settings",
       data: {
+        brandName: seedSiteSettings.brandName,
+        siteTitle: seedSiteSettings.siteTitle,
+        tagline: seedSiteSettings.tagline,
+        metaDescription: seedSiteSettings.metaDescription,
+        whatsappNumber: seedSiteSettings.whatsappNumber,
+        whatsappMessage: seedSiteSettings.whatsappMessage,
+        businessEmail: seedSiteSettings.businessEmail,
+        storeAddress: seedSiteSettings.storeAddress,
+        operatingHours: seedSiteSettings.operatingHours,
+        socialInstagram: seedSiteSettings.socialInstagram,
+        socialTiktok: seedSiteSettings.socialTiktok,
+        socialTokopedia: seedSiteSettings.socialTokopedia,
+        socialShopee: seedSiteSettings.socialShopee,
         announcementText: seedSiteSettings.announcementText,
         announcementActive: seedSiteSettings.announcementActive,
         promoStrip: seedSiteSettings.promoStrip,
@@ -504,9 +521,15 @@ async function seed() {
           title: t.title,
           description: t.description,
         })),
+        footerDescription: seedSiteSettings.footerDescription,
+        footerCopyright: seedSiteSettings.footerCopyright,
+        storeFaqs: seedSiteSettings.storeFaqs.map((f) => ({
+          question: f.question,
+          answer: f.answer,
+        })),
       },
     });
-    console.log("[SITE SETTINGS] Pengaturan beranda diisi.");
+    console.log("[SITE SETTINGS] Pengaturan situs diisi.");
   } else {
     console.log("[SITE SETTINGS] Sudah terisi, dilewati (pakai --reset untuk menimpa).");
   }

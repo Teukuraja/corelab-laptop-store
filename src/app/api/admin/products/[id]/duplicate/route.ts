@@ -4,7 +4,7 @@ import { mapProduct } from "@/lib/cms-mapper";
 import {
   apiError,
   assertAdminApiAuth,
-  getCoreLabPayload,
+  getPayloadClient,
   revalidateStoreAndAdmin,
   toNumericId,
 } from "@/lib/cms-server";
@@ -20,7 +20,7 @@ export async function POST(
     const numId = toNumericId(id);
     if (numId === null) return NextResponse.json({ error: "ID produk tidak valid." }, { status: 400 });
 
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     const source = await payload.findByID({ collection: "products", id: numId, depth: 0 });
     if (!source) return NextResponse.json({ error: "Produk tidak ditemukan." }, { status: 404 });
 

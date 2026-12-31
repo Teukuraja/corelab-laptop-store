@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { fetchSiteSettings } from "@/lib/cms-server";
+
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -11,29 +13,37 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const SITE_TITLE = "CoreLab — Toko Laptop Terkurasi";
-const SITE_DESCRIPTION =
-  "CoreLab menjual laptop gaming, ultrabook, kreator, bisnis, dan mahasiswa dengan garansi resmi 2 tahun dan konsultasi spesifikasi gratis.";
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await fetchSiteSettings();
+  const brandName = settings.brandName || "FLAPTOP";
+  const siteTitle = settings.siteTitle || `${brandName} — Toko Laptop Pilihan`;
+  const siteDescription =
+    settings.metaDescription ||
+    settings.tagline ||
+    `${brandName} menjual laptop gaming, ultrabook, kreator, bisnis, dan mahasiswa dengan garansi resmi 2 tahun dan konsultasi spesifikasi gratis.`;
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  authors: [{ name: "CoreLab" }],
-  icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-  },
-  openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
-};
+  return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://flaptop-store.vercel.app"),
+    title: siteTitle,
+    description: siteDescription,
+    authors: [{ name: brandName }],
+    icons: {
+      icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    },
+    openGraph: {
+      title: siteTitle,
+      description: siteDescription,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: siteTitle,
+      description: siteDescription,
+    },
+  };
+}
 
-const themeScript = `try{if(localStorage.getItem("corelab:theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
+const themeScript = `try{if(localStorage.getItem("flaptop:theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
 
 export default function FrontendRootLayout({ children }: { children: ReactNode }) {
   return (

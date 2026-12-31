@@ -721,6 +721,19 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface SiteSetting {
   id: number;
+  brandName: string;
+  siteTitle: string;
+  tagline?: string | null;
+  metaDescription?: string | null;
+  whatsappNumber?: string | null;
+  whatsappMessage?: string | null;
+  businessEmail?: string | null;
+  storeAddress?: string | null;
+  operatingHours?: string | null;
+  socialInstagram?: string | null;
+  socialTiktok?: string | null;
+  socialTokopedia?: string | null;
+  socialShopee?: string | null;
   announcementText?: string | null;
   announcementActive?: boolean | null;
   promoStrip?: string | null;
@@ -736,6 +749,15 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  footerDescription?: string | null;
+  footerCopyright?: string | null;
+  storeFaqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -744,6 +766,19 @@ export interface SiteSetting {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
+  brandName?: T;
+  siteTitle?: T;
+  tagline?: T;
+  metaDescription?: T;
+  whatsappNumber?: T;
+  whatsappMessage?: T;
+  businessEmail?: T;
+  storeAddress?: T;
+  operatingHours?: T;
+  socialInstagram?: T;
+  socialTiktok?: T;
+  socialTokopedia?: T;
+  socialShopee?: T;
   announcementText?: T;
   announcementActive?: T;
   promoStrip?: T;
@@ -757,6 +792,15 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         title?: T;
         description?: T;
+        id?: T;
+      };
+  footerDescription?: T;
+  footerCopyright?: T;
+  storeFaqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
         id?: T;
       };
   updatedAt?: T;

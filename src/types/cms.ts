@@ -169,7 +169,29 @@ export interface TrustItem {
   description: string;
 }
 
+export interface StoreFaq {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface SiteSettings {
+  // Identitas & SEO
+  brandName: string;
+  siteTitle: string;
+  tagline: string;
+  metaDescription: string;
+  // Kontak & Sosial Media
+  whatsappNumber: string;
+  whatsappMessage: string;
+  businessEmail: string;
+  storeAddress: string;
+  operatingHours: string;
+  socialInstagram: string;
+  socialTiktok: string;
+  socialTokopedia: string;
+  socialShopee: string;
+  // Konten Beranda, Promo & Footer
   announcementText: string;
   announcementActive: boolean;
   promoStrip: string;
@@ -179,6 +201,10 @@ export interface SiteSettings {
   heroCtaLabel: string;
   heroProductId: string;
   trustItems: TrustItem[];
+  footerDescription: string;
+  footerCopyright: string;
+  // FAQ Toko
+  storeFaqs: StoreFaq[];
   updatedAt: string;
 }
 

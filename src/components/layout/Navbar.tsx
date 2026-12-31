@@ -145,7 +145,7 @@ export function Navbar() {
               </SheetTrigger>
               <SheetContent side="right" className="w-72 bg-card">
                 <SheetTitle>Menu</SheetTitle>
-                <SheetDescription className="sr-only">Navigasi CoreLab</SheetDescription>
+                <SheetDescription className="sr-only">Navigasi FLAPTOP</SheetDescription>
                 <nav className="mt-4 flex flex-col" aria-label="Navigasi seluler">
                   {LINKS.map((l) => (
                     <Link

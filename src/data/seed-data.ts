@@ -1,5 +1,5 @@
 /**
- * Data awal CoreLab 1-ke-1 dengan `src/types/cms.ts` untuk seeding Neon PostgreSQL & Payload CMS.
+ * Data awal FLAPTOP 1-ke-1 dengan `src/types/cms.ts` untuk seeding Neon PostgreSQL & Payload CMS.
  */
 import { SCHEMA_VERSION, variantLabel } from "@/lib/format";
 import type {
@@ -113,7 +113,7 @@ function buildFaqs(p: ProductInput): ProductFaq[] {
       id: `faq-${p.n}-1`,
       question: `Apakah ${p.name} bergaransi resmi?`,
       answer:
-        "Ya. Semua unit di CoreLab bergaransi resmi 2 tahun dari distributor Indonesia dan bisa diklaim di pusat servis resmi di seluruh kota besar.",
+        "Ya. Semua unit di FLAPTOP bergaransi resmi 2 tahun dari distributor Indonesia dan bisa diklaim di pusat servis resmi di seluruh kota besar.",
     },
     {
       id: `faq-${p.n}-2`,
@@ -162,7 +162,7 @@ export const seedReviews: Review[] = [
   review(7, 3, "Putri Anggraini", 4, "Performa mantap, hanya kipas agak terdengar di mode Turbo. Mode Silent cukup untuk kerja.", "2026-12-11T04:40:00.000Z"),
   review(8, 4, "Hendra Gunawan", 5, "OLED 120Hz di harga segini susah dilawan. Beratnya cuma 1,2 kg, baterai tembus 10 jam.", "2026-11-25T06:15:00.000Z"),
   review(9, 4, "Maya Sari", 4, "Keyboard nyaman dan webcam jernih buat meeting. Bodi agak gampang berbekas jari.", "2026-12-15T10:10:00.000Z"),
-  review(10, 4, "Yoga Saputra", 5, "Admin CoreLab bantu pilih varian lewat konsultasi gratis. Barang sesuai dan cepat sampai.", "2026-12-24T07:55:00.000Z"),
+  review(10, 4, "Yoga Saputra", 5, "Admin FLAPTOP bantu pilih varian lewat konsultasi gratis. Barang sesuai dan cepat sampai.", "2026-12-24T07:55:00.000Z"),
   review(11, 5, "Dimas Aditya", 5, "RTX 4070 dengan layar 240Hz, Cyberpunk rata kanan masih lancar. Pendinginannya serius.", "2026-12-05T13:20:00.000Z"),
   review(12, 5, "Rina Kusuma", 4, "Kencang sekali tapi berat dan adaptornya besar. Cocok jadi pengganti desktop.", "2026-12-22T02:35:00.000Z"),
   review(13, 6, "Agus Santoso", 5, "Keyboard ThinkPad memang tidak ada lawan. Ringan sekali untuk dibawa dinas luar kota.", "2026-11-18T01:50:00.000Z"),
@@ -235,7 +235,7 @@ function buildProduct(p: ProductInput): Product {
     reviewCount: reviews.length,
     faqs: buildFaqs(p),
     meta: {
-      title: `${p.name} — ${p.tagline} | CoreLab`,
+      title: `${p.name} — ${p.tagline} | FLAPTOP`,
       description: p.description.slice(0, 150),
     },
     createdAt: p.createdAt,
@@ -748,6 +748,21 @@ export const seedOrders: Order[] = [
 ];
 
 export const seedSiteSettings: SiteSettings = {
+  brandName: "FLAPTOP",
+  siteTitle: "FLAPTOP — Toko Laptop Pilihan",
+  tagline: "Toko laptop terkurasi dengan spesifikasi jujur dan garansi resmi.",
+  metaDescription:
+    "FLAPTOP menjual laptop gaming, ultrabook, kreator, bisnis, dan mahasiswa dengan garansi resmi 2 tahun dan konsultasi spesifikasi gratis.",
+  whatsappNumber: "6281234567890",
+  whatsappMessage:
+    "Halo Admin FLAPTOP, saya ingin konsultasi pilihan laptop yang sesuai kebutuhan saya.",
+  businessEmail: "admin@flaptop.store",
+  storeAddress: "Jakarta Selatan, Indonesia",
+  operatingHours: "Senin – Sabtu, 09.00 – 20.00 WIB",
+  socialInstagram: "https://instagram.com/flaptop.store",
+  socialTiktok: "https://tiktok.com/@flaptop.store",
+  socialTokopedia: "https://tokopedia.com/flaptopstore",
+  socialShopee: "https://shopee.co.id/flaptopstore",
   announcementText: "Gratis ongkir se-Indonesia untuk belanja di atas Rp 15.000.000",
   announcementActive: true,
   promoStrip: "Pakai kode CORE10 untuk diskon 10% atau HEMAT500 untuk potongan Rp 500.000",
@@ -772,6 +787,29 @@ export const seedSiteSettings: SiteSettings = {
       id: "trust-3",
       title: "Konsultasi Spek Gratis",
       description: "Tim kami membantu memilih varian yang pas dengan kebutuhan dan budget.",
+    },
+  ],
+  footerDescription:
+    "Toko laptop terkurasi dengan spesifikasi jujur, garansi resmi, dan konsultasi gratis sebelum membeli.",
+  footerCopyright: "© 2026 FLAPTOP. Toko laptop terkurasi dengan garansi resmi.",
+  storeFaqs: [
+    {
+      id: "store-faq-1",
+      question: "Apakah semua laptop di FLAPTOP bergaransi resmi Indonesia?",
+      answer:
+        "Ya. Seluruh unit yang kami jual bergaransi resmi 2 tahun dari distributor resmi Indonesia dan dapat diklaim di service center resmi merek terkait.",
+    },
+    {
+      id: "store-faq-2",
+      question: "Apakah pengiriman ke luar kota aman dan diasuransikan?",
+      answer:
+        "Setiap pesanan dikemas menggunakan bubble wrap tebal + peti kayu dan diasuransikan 100% hingga paket diterima dengan baik.",
+    },
+    {
+      id: "store-faq-3",
+      question: "Bisakah saya berkonsultasi sebelum memilih spesifikasi laptop?",
+      answer:
+        "Tentu. Anda dapat menggunakan fitur Panduan Pilih Laptop atau menghubungi Admin FLAPTOP melalui WhatsApp untuk rekomendasi sesuai kebutuhan dan anggaran.",
     },
   ],
   updatedAt: SEEDED_AT,

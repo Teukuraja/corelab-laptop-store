@@ -189,7 +189,38 @@ const trustItemSchema = z.object({
   description: z.string(),
 });
 
+const storeFaqSchema = z.object({
+  id: z.string().trim().min(1),
+  question: z.string().trim().min(1),
+  answer: z.string().trim().min(1),
+});
+
+const optionalSafeUrlSchema = z
+  .string()
+  .trim()
+  .refine(
+    (u) => u === "" || u.startsWith("https://") || u.startsWith("http://"),
+    "Tautan sosial media harus diawali https:// atau http://.",
+  );
+
 const siteSettingsSchema = z.object({
+  brandName: z.string().trim().min(1).default("FLAPTOP"),
+  siteTitle: z.string().trim().min(1).default("FLAPTOP — Toko Laptop Pilihan"),
+  tagline: z.string().default("Toko laptop terkurasi dengan spesifikasi jujur dan garansi resmi."),
+  metaDescription: z
+    .string()
+    .default(
+      "FLAPTOP menjual laptop gaming, ultrabook, kreator, bisnis, dan mahasiswa dengan garansi resmi 2 tahun dan konsultasi spesifikasi gratis.",
+    ),
+  whatsappNumber: z.string().default(""),
+  whatsappMessage: z.string().default(""),
+  businessEmail: z.string().default("admin@flaptop.store"),
+  storeAddress: z.string().default(""),
+  operatingHours: z.string().default(""),
+  socialInstagram: optionalSafeUrlSchema.default(""),
+  socialTiktok: optionalSafeUrlSchema.default(""),
+  socialTokopedia: optionalSafeUrlSchema.default(""),
+  socialShopee: optionalSafeUrlSchema.default(""),
   announcementText: z.string(),
   announcementActive: z.boolean(),
   promoStrip: z.string(),
@@ -199,11 +230,20 @@ const siteSettingsSchema = z.object({
   heroCtaLabel: z.string(),
   heroProductId: z.string(),
   trustItems: z.array(trustItemSchema),
+  footerDescription: z
+    .string()
+    .default(
+      "Toko laptop terkurasi dengan spesifikasi jujur, garansi resmi, dan konsultasi gratis sebelum membeli.",
+    ),
+  footerCopyright: z
+    .string()
+    .default("© 2026 FLAPTOP. Toko laptop terkurasi dengan garansi resmi."),
+  storeFaqs: z.array(storeFaqSchema).default([]),
   updatedAt: isoDateSchema,
 });
 
 /**
- * Skema Zod ketat untuk Import JSON (/admin/data & /api/store/admin/import).
+ * Skema Zod ketat untuk Import JSON (/panel-flaptop/data & /api/admin/import).
  * Memastikan seluruh tipe, enum, tanggal ISO, keunikan ID/slug/SKU/kode,
  * dan integritas relasi antar-koleksi valid sebelum menulis ke PostgreSQL.
  */

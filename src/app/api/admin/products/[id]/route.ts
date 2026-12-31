@@ -5,7 +5,7 @@ import { mapProduct } from "@/lib/cms-mapper";
 import {
   apiError,
   assertAdminApiAuth,
-  getCoreLabPayload,
+  getPayloadClient,
   revalidateStoreAndAdmin,
   toNumericId,
 } from "@/lib/cms-server";
@@ -33,7 +33,7 @@ export async function PATCH(
       return NextResponse.json({ error: "Patch produk tidak valid." }, { status: 400 });
     }
 
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     const updated = await payload.update({
       collection: "products",
       id: numId,
@@ -60,7 +60,7 @@ export async function DELETE(
     const numId = toNumericId(id);
     if (numId === null) return NextResponse.json({ error: "ID produk tidak valid." }, { status: 400 });
 
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     const deleted = await payload.delete({ collection: "products", id: numId });
 
     revalidateStoreAndAdmin(deleted.slug);

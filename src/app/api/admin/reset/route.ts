@@ -14,7 +14,7 @@ import {
   apiError,
   assertAdminApiAuth,
   fetchAdminSnapshot,
-  getCoreLabPayload,
+  getPayloadClient,
   revalidateStoreAndAdmin,
 } from "@/lib/cms-server";
 
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
   if (denied) return denied;
 
   try {
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
 
     // Pertahankan 24 dokumen Media Vercel Blob yang sudah terunggah
     const mediaRes = await payload.find({
@@ -246,6 +246,19 @@ export async function POST(request: Request) {
     await payload.updateGlobal({
       slug: "site-settings",
       data: {
+        brandName: seedSiteSettings.brandName,
+        siteTitle: seedSiteSettings.siteTitle,
+        tagline: seedSiteSettings.tagline,
+        metaDescription: seedSiteSettings.metaDescription,
+        whatsappNumber: seedSiteSettings.whatsappNumber,
+        whatsappMessage: seedSiteSettings.whatsappMessage,
+        businessEmail: seedSiteSettings.businessEmail,
+        storeAddress: seedSiteSettings.storeAddress,
+        operatingHours: seedSiteSettings.operatingHours,
+        socialInstagram: seedSiteSettings.socialInstagram,
+        socialTiktok: seedSiteSettings.socialTiktok,
+        socialTokopedia: seedSiteSettings.socialTokopedia,
+        socialShopee: seedSiteSettings.socialShopee,
         announcementText: seedSiteSettings.announcementText,
         announcementActive: seedSiteSettings.announcementActive,
         promoStrip: seedSiteSettings.promoStrip,
@@ -257,6 +270,12 @@ export async function POST(request: Request) {
         trustItems: seedSiteSettings.trustItems.map((t) => ({
           title: t.title,
           description: t.description,
+        })),
+        footerDescription: seedSiteSettings.footerDescription,
+        footerCopyright: seedSiteSettings.footerCopyright,
+        storeFaqs: seedSiteSettings.storeFaqs.map((f) => ({
+          question: f.question,
+          answer: f.answer,
         })),
       },
     });

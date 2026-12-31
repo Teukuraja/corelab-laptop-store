@@ -5,7 +5,7 @@ import { mapCategory } from "@/lib/cms-mapper";
 import {
   apiError,
   assertAdminApiAuth,
-  getCoreLabPayload,
+  getPayloadClient,
   revalidateStoreAndAdmin,
   toNumericId,
 } from "@/lib/cms-server";
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     const slug = slugify(name);
     if (!slug) return NextResponse.json({ error: "Nama kategori tidak valid." }, { status: 400 });
 
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     const existingId = id ? toNumericId(id) : null;
 
     const allCats = await payload.find({

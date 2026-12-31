@@ -6,7 +6,7 @@ import {
   apiError,
   assertAdminApiAuth,
   fetchAdminSnapshot,
-  getCoreLabPayload,
+  getPayloadClient,
   revalidateStoreAndAdmin,
   toNumericId,
 } from "@/lib/cms-server";
@@ -34,7 +34,7 @@ export async function PATCH(
       return NextResponse.json({ error: "Perubahan status pesanan tidak valid." }, { status: 400 });
     }
 
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     const existing = await payload.findByID({
       collection: "orders",
       id: numId,

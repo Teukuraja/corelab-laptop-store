@@ -4,7 +4,7 @@ import { z } from "zod";
 import { mapProduct, mapReview } from "@/lib/cms-mapper";
 import {
   apiError,
-  getCoreLabPayload,
+  getPayloadClient,
   revalidateStoreAndAdmin,
   toNumericId,
 } from "@/lib/cms-server";
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Produk tidak valid." }, { status: 400 });
     }
 
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     const prod = await payload.findByID({
       collection: "products",
       id: numId,

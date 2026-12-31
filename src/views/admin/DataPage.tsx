@@ -61,7 +61,7 @@ export function DataPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `corelab-cms-${payload.exportedAt.slice(0, 10)}.json`;
+    a.download = `flaptop-cms-${payload.exportedAt.slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -90,7 +90,7 @@ export function DataPage() {
     const result = validateCmsImportPayload(rawJson);
     if (!result.ok || !result.data) {
       setImportErrors(result.errors);
-      toast.error("Berkas JSON gagal validasi skema CoreLab.");
+      toast.error("Berkas JSON gagal validasi skema FLAPTOP.");
       if (fileRef.current) fileRef.current.value = "";
       return;
     }

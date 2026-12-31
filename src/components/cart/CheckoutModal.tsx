@@ -193,7 +193,7 @@ export function CheckoutModal() {
               <DialogHeader className="text-left">
                 <DialogTitle className="text-xl tracking-tight">Checkout</DialogTitle>
                 <DialogDescription>
-                  Simulasi pembelian. Pesanan tercatat langsung di database CoreLab.
+                  Simulasi pembelian. Pesanan tercatat langsung di database FLAPTOP.
                 </DialogDescription>
               </DialogHeader>
 

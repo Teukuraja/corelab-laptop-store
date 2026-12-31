@@ -32,7 +32,7 @@ export function CommandPalette({
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <DialogTitle className="sr-only">Pencarian CoreLab</DialogTitle>
+      <DialogTitle className="sr-only">Pencarian FLAPTOP</DialogTitle>
       <DialogDescription className="sr-only">
         Cari laptop, merek, atau spesifikasi lalu tekan Enter.
       </DialogDescription>
@@ -100,8 +100,8 @@ export function CommandPalette({
           <CommandItem value="halaman lacak pesanan" onSelect={() => go("/lacak-pesanan")}>
             <PackageSearch /> Lacak Pesanan
           </CommandItem>
-          <CommandItem value="halaman admin cms" onSelect={() => go("/admin")}>
-            <Settings2 /> Admin CMS
+          <CommandItem value="halaman login admin panel flaptop" onSelect={() => go("/panel-flaptop")}>
+            <Settings2 /> Login Admin
           </CommandItem>
         </CommandGroup>
       </CommandList>

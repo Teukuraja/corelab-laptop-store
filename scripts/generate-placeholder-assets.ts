@@ -99,7 +99,7 @@ function buildFrontViewSvg(params: {
   <rect x="40" y="40" width="1120" height="820" rx="28" fill="none" stroke="#23232A" stroke-width="1.5" />
 
   <!-- Header label -->
-  <text x="80" y="96" fill="#A1A1AA" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="3">CORELAB STUDIO  ·  ${b}</text>
+  <text x="80" y="96" fill="#A1A1AA" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="3">FLAPTOP STUDIO  ·  ${b}</text>
   <rect x="976" y="72" width="144" height="32" rx="16" fill="#18181C" stroke="#2E2E36" stroke-width="1" />
   <text x="1048" y="93" text-anchor="middle" fill="#D4D4D8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="500">${c}</text>
 
@@ -190,7 +190,7 @@ function buildRearPortViewSvg(params: {
   <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#bgGlow2)" />
   <rect x="40" y="40" width="1120" height="820" rx="28" fill="none" stroke="#23232A" stroke-width="1.5" />
 
-  <text x="80" y="96" fill="#A1A1AA" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="3">CORELAB STUDIO  ·  CHASSIS &amp; PORT</text>
+  <text x="80" y="96" fill="#A1A1AA" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="3">FLAPTOP STUDIO  ·  CHASSIS &amp; PORT</text>
   <text x="1120" y="96" text-anchor="end" fill="#71717A" font-family="Segoe UI, Arial, sans-serif" font-size="14">${os}</text>
 
   <!-- Sleek side/rear chassis silhouette -->
@@ -250,7 +250,7 @@ async function main() {
     if (!product) {
       throw new Error(`Produk untuk slug "${entry.slug}" tidak ditemukan di seed-data.ts`);
     }
-    const brand = brandById.get(product.brandId)?.name ?? "CoreLab";
+    const brand = brandById.get(product.brandId)?.name ?? "FLAPTOP";
     const category = categoryById.get(product.categoryId);
     const weight = `${product.specs.weightKg.toFixed(2).replace(".", ",")} kg`;
     const battery = `${product.specs.batteryWh} Wh`;

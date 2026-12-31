@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import {
   apiError,
   assertAdminApiAuth,
-  getCoreLabPayload,
+  getPayloadClient,
   revalidateStoreAndAdmin,
   toNumericId,
 } from "@/lib/cms-server";
@@ -19,7 +19,7 @@ export async function DELETE(
     const numId = toNumericId(id);
     if (numId === null) return NextResponse.json({ error: "ID kategori tidak valid." }, { status: 400 });
 
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     await payload.delete({ collection: "categories", id: numId });
     revalidateStoreAndAdmin();
     return NextResponse.json({ ok: true, id: String(numId) });

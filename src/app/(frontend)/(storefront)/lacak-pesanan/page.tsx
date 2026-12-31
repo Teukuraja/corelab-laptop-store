@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 
-import { findOrderByCode } from "@/lib/cms-server";
+import { fetchSiteSettings, findOrderByCode } from "@/lib/cms-server";
 import { TrackOrderPage } from "@/views/TrackOrderPage";
 
-const title = "Lacak Pesanan — CoreLab";
-const description =
-  "Masukkan kode pesanan CoreLab Anda untuk melihat status pembayaran, proses, dan pengiriman.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, type: "website" },
-  twitter: { card: "summary_large_image", title, description },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await fetchSiteSettings();
+  const brand = settings.brandName || "FLAPTOP";
+  const title = `Lacak Pesanan — ${brand}`;
+  const description = `Masukkan kode pesanan ${brand} Anda untuk melihat status pembayaran, proses, dan pengiriman.`;
+  return {
+    title,
+    description,
+    openGraph: { title, description, type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
 
 export default async function Page({
   searchParams,

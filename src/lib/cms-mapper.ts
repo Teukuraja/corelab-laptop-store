@@ -18,6 +18,7 @@ import type {
   PublishStatus,
   Review,
   SiteSettings,
+  StoreFaq,
   TrustItem,
 } from "@/types/cms";
 
@@ -273,7 +274,32 @@ export function mapSiteSettings(doc: GenericDoc): SiteSettings {
     title: String(t.title ?? ""),
     description: String(t.description ?? ""),
   }));
+  const rawFaqs = Array.isArray(doc.storeFaqs) ? (doc.storeFaqs as GenericDoc[]) : [];
+  const storeFaqs: StoreFaq[] = rawFaqs.map((f, idx) => ({
+    id: String(f.id ?? `faq-${idx + 1}`),
+    question: String(f.question ?? ""),
+    answer: String(f.answer ?? ""),
+  }));
+  const brandName = String(doc.brandName || "FLAPTOP").trim() || "FLAPTOP";
   return {
+    brandName,
+    siteTitle: String(doc.siteTitle || `${brandName} — Toko Laptop Pilihan`),
+    tagline: String(
+      doc.tagline ?? "Toko laptop terkurasi dengan spesifikasi jujur dan garansi resmi.",
+    ),
+    metaDescription: String(
+      doc.metaDescription ??
+        `${brandName} menjual laptop gaming, ultrabook, kreator, bisnis, dan mahasiswa dengan garansi resmi 2 tahun dan konsultasi spesifikasi gratis.`,
+    ),
+    whatsappNumber: String(doc.whatsappNumber ?? ""),
+    whatsappMessage: String(doc.whatsappMessage ?? ""),
+    businessEmail: String(doc.businessEmail ?? "admin@flaptop.store"),
+    storeAddress: String(doc.storeAddress ?? ""),
+    operatingHours: String(doc.operatingHours ?? ""),
+    socialInstagram: String(doc.socialInstagram ?? ""),
+    socialTiktok: String(doc.socialTiktok ?? ""),
+    socialTokopedia: String(doc.socialTokopedia ?? ""),
+    socialShopee: String(doc.socialShopee ?? ""),
     announcementText: String(doc.announcementText ?? ""),
     announcementActive: Boolean(doc.announcementActive),
     promoStrip: String(doc.promoStrip ?? ""),
@@ -283,6 +309,14 @@ export function mapSiteSettings(doc: GenericDoc): SiteSettings {
     heroCtaLabel: String(doc.heroCtaLabel ?? ""),
     heroProductId: extractRelationId(doc.heroProduct),
     trustItems,
+    footerDescription: String(
+      doc.footerDescription ??
+        "Toko laptop terkurasi dengan spesifikasi jujur, garansi resmi, dan konsultasi gratis sebelum membeli.",
+    ),
+    footerCopyright: String(
+      doc.footerCopyright ?? `© 2026 ${brandName}. Toko laptop terkurasi dengan garansi resmi.`,
+    ),
+    storeFaqs,
     updatedAt: asIso(doc.updatedAt),
   };
 }

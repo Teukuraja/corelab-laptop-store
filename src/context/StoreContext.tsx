@@ -32,8 +32,8 @@ import type {
   ThemeMode,
 } from "@/types/cms";
 
-const CLIENT_STORAGE_KEY = "corelab:client:v1";
-export const THEME_KEY = "corelab:theme";
+const CLIENT_STORAGE_KEY = "flaptop:client:v1";
+export const THEME_KEY = "flaptop:theme";
 
 interface ClientState {
   cart: CartItem[];

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getPayload, type Payload } from "payload";
 
 import config from "@payload-config";
+import { seedSiteSettings } from "@/data/seed-data";
 import { checkCustomAdminAuth } from "@/lib/admin-auth";
 import {
   fetchFullCmsSnapshot,
@@ -15,17 +16,28 @@ import {
   mapSiteSettings,
   type CmsDataSnapshot,
 } from "@/lib/cms-mapper";
-import type { Order, Product } from "@/types/cms";
+import type { Order, Product, SiteSettings } from "@/types/cms";
 
 type GenericDoc = Record<string, unknown>;
 
-export async function getCoreLabPayload(): Promise<Payload> {
+export async function getPayloadClient(): Promise<Payload> {
   return getPayload({ config });
+}
+
+/** Ambil pengaturan situs dinamis dari Neon DB (fallback aman saat build/offline). */
+export async function fetchSiteSettings(payload?: Payload): Promise<SiteSettings> {
+  try {
+    const p = payload ?? (await getPayloadClient());
+    const doc = await p.findGlobal({ slug: "site-settings", depth: 0 });
+    return mapSiteSettings(doc as unknown as GenericDoc);
+  } catch {
+    return seedSiteSettings;
+  }
 }
 
 /** Snapshot publik untuk Storefront (tanpa data PII pesanan). */
 export async function fetchStorefrontSnapshot(payload?: Payload): Promise<CmsDataSnapshot> {
-  const p = payload ?? (await getCoreLabPayload());
+  const p = payload ?? (await getPayloadClient());
   const [brandsRes, categoriesRes, productsRes, reviewsRes, couponsRes, settingsDoc] =
     await Promise.all([
       p.find({ collection: "brands", limit: 200, pagination: false, depth: 0 }),
@@ -61,7 +73,7 @@ export async function fetchStorefrontSnapshot(payload?: Payload): Promise<CmsDat
 
 /** Snapshot penuh untuk Custom Admin (/panel-flaptop/*) termasuk draft & orders. */
 export async function fetchAdminSnapshot(payload?: Payload): Promise<CmsDataSnapshot> {
-  const p = payload ?? (await getCoreLabPayload());
+  const p = payload ?? (await getPayloadClient());
   return fetchFullCmsSnapshot(p);
 }
 
@@ -70,7 +82,7 @@ export async function findPublishedProductBySlug(
   slug: string,
   payload?: Payload,
 ): Promise<{ product: Product; brandName?: string } | null> {
-  const p = payload ?? (await getCoreLabPayload());
+  const p = payload ?? (await getPayloadClient());
   const res = await p.find({
     collection: "products",
     where: {
@@ -92,7 +104,7 @@ export async function findPublishedProductBySlug(
 export async function findOrderByCode(code: string, payload?: Payload): Promise<Order | null> {
   const normalized = code.trim().toUpperCase();
   if (!normalized) return null;
-  const p = payload ?? (await getCoreLabPayload());
+  const p = payload ?? (await getPayloadClient());
   const res = await p.find({
     collection: "orders",
     where: { orderCode: { equals: normalized } },
@@ -122,8 +134,9 @@ export function toNumericId(raw: string | number): number | null {
   return Number.isInteger(n) && n > 0 ? n : null;
 }
 
-/** Revalidasi seluruh halaman Storefront & Custom Admin setelah mutasi DB. */
+/** Revalidasi seluruh halaman Storefront, layout metadata, & Custom Admin setelah mutasi DB. */
 export function revalidateStoreAndAdmin(extraSlug?: string) {
+  revalidatePath("/", "layout");
   const paths = [
     "/",
     "/katalog",
@@ -136,6 +149,7 @@ export function revalidateStoreAndAdmin(extraSlug?: string) {
     "/panel-flaptop/pesanan",
     "/panel-flaptop/ulasan",
     "/panel-flaptop/konten",
+    "/panel-flaptop/akun",
     "/panel-flaptop/data",
   ];
   for (const p of paths) {

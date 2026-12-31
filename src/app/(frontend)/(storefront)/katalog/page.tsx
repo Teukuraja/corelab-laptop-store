@@ -2,18 +2,21 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { ProductGridSkeleton } from "@/components/storefront/ProductCard";
+import { fetchSiteSettings } from "@/lib/cms-server";
 import { CatalogPage } from "@/views/CatalogPage";
 
-const title = "Katalog Laptop — CoreLab";
-const description =
-  "Jelajahi semua laptop CoreLab. Saring berdasarkan merek, kategori, CPU, RAM, storage, GPU, ukuran layar, dan harga.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, type: "website" },
-  twitter: { card: "summary_large_image", title, description },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await fetchSiteSettings();
+  const brand = settings.brandName || "FLAPTOP";
+  const title = `Katalog Laptop — ${brand}`;
+  const description = `Jelajahi semua laptop ${brand}. Saring berdasarkan merek, kategori, CPU, RAM, storage, GPU, ukuran layar, dan harga.`;
+  return {
+    title,
+    description,
+    openGraph: { title, description, type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
 
 export default function Page() {
   return (

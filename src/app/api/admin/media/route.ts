@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { apiError, assertAdminApiAuth, getCoreLabPayload } from "@/lib/cms-server";
+import { apiError, assertAdminApiAuth, getPayloadClient } from "@/lib/cms-server";
 
 const MAX_UPLOAD_BYTES = 4_500_000; // Batas aman Vercel Serverless Function (4.5 MB)
 
@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   const denied = await assertAdminApiAuth(request);
   if (denied) return denied;
   try {
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     const res = await payload.find({
       collection: "media",
       sort: "-createdAt",
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
         ? altRaw.trim()
         : safeName.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
 
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     const created = await payload.create({
       collection: "media",
       data: { alt },

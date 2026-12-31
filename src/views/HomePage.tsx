@@ -7,6 +7,12 @@ import { ArrowRight, GitCompareArrows, Headset, ShieldCheck, Sparkles, Truck } f
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { ProductImage } from "@/components/storefront/ProductImage";
 import { QuizModal } from "@/components/storefront/QuizModal";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/context/StoreContext";
 import { NUM, formatRupiah, publishedProducts, startingPrice } from "@/lib/format";
@@ -121,7 +127,7 @@ export function HomePage() {
           <div>
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Pilihan Unggulan</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Dikurasi tim CoreLab untuk nilai terbaik di kelasnya.
+              Dikurasi tim {siteSettings.brandName || "FLAPTOP"} untuk nilai terbaik di kelasnya.
             </p>
           </div>
           <Link
@@ -133,7 +139,7 @@ export function HomePage() {
         </div>
         {featured.length === 0 ? (
           <p className="mt-6 rounded-2xl border p-8 text-center text-sm text-muted-foreground">
-            Belum ada produk unggulan. Tandai produk sebagai unggulan dari Admin CMS.
+            Belum ada produk unggulan. Tandai produk sebagai unggulan dari Panel Admin.
           </p>
         ) : (
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -196,6 +202,30 @@ export function HomePage() {
           );
         })}
       </section>
+
+      {/* FAQ Toko */}
+      {siteSettings.storeFaqs.length > 0 && (
+        <section className="mt-16">
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Pertanyaan Umum</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Informasi seputar garansi, pengiriman, dan layanan di {siteSettings.brandName || "FLAPTOP"}.
+          </p>
+          <div className="mt-6 rounded-2xl border bg-card px-5">
+            <Accordion type="single" collapsible>
+              {siteSettings.storeFaqs.map((faq) => (
+                <AccordionItem key={faq.id} value={faq.id}>
+                  <AccordionTrigger className="text-left text-sm font-medium">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm text-muted-foreground">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+      )}
 
       <QuizModal open={quizOpen} onOpenChange={setQuizOpen} />
     </div>

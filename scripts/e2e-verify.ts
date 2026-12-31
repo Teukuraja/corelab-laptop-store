@@ -119,9 +119,9 @@ async function main() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         customer: {
-          name: "Penguji E2E CoreLab",
+          name: "Penguji E2E FLAPTOP",
           phone: "0812-0000-1111",
-          email: "e2e@corelab.id",
+          email: "e2e@flaptop.store",
           address: "Jl. Pengujian Migrasi No. 10, Menteng",
           city: "Jakarta Pusat",
         },

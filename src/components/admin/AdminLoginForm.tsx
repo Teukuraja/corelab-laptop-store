@@ -98,7 +98,7 @@ export function AdminLoginForm({ redirectTo }: { redirectTo?: string }) {
               name="email"
               type="email"
               autoComplete="email"
-              placeholder="admin@corelab.id"
+              placeholder="admin@flaptop.store"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

@@ -490,12 +490,16 @@ export interface SeoMeta {
 }
 
 /** Generator metadata SEO (dipakai di generateMetadata Next.js & pratinjau Admin). */
-export function generateSeoMeta(product: Product, brandName?: string): SeoMeta {
+export function generateSeoMeta(
+  product: Product,
+  brandName?: string,
+  storeName: string = STORE_NAME,
+): SeoMeta {
   const price = formatRupiah(startingPrice(product));
   const title =
     product.meta.title?.trim() ||
-    `${product.name} — Harga mulai ${price} | ${STORE_NAME}`;
-  const fallbackDescription = `Beli ${product.name}${brandName ? ` dari ${brandName}` : ""} di ${STORE_NAME}. ${product.specs.cpu}, ${product.specs.gpu}, layar ${formatNumber(product.specs.displaySizeInch, 1)}" ${product.specs.refreshRateHz}Hz. Garansi resmi 2 tahun.`;
+    `${product.name} — Harga mulai ${price} | ${storeName}`;
+  const fallbackDescription = `Beli ${product.name}${brandName ? ` dari ${brandName}` : ""} di ${storeName}. ${product.specs.cpu}, ${product.specs.gpu}, layar ${formatNumber(product.specs.displaySizeInch, 1)}" ${product.specs.refreshRateHz}Hz. Garansi resmi 2 tahun.`;
   const description = (product.meta.description?.trim() || fallbackDescription).slice(0, 160);
   return {
     title,

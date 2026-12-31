@@ -110,7 +110,7 @@ export function TrackOrderPage({
             {order.status === "cancelled" ? (
               <p className="mt-6 flex items-center gap-2 rounded-xl border p-4 text-sm text-muted-foreground">
                 <XCircle className="size-4 shrink-0 text-destructive" />
-                Pesanan ini dibatalkan. Hubungi tim CoreLab bila Anda membutuhkan bantuan.
+                Pesanan ini dibatalkan. Hubungi tim FLAPTOP bila Anda membutuhkan bantuan.
               </p>
             ) : (
               <ol className="mt-8 grid grid-cols-4 gap-2" aria-label="Progres pesanan">

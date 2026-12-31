@@ -5,7 +5,7 @@ import {
   apiError,
   assertAdminApiAuth,
   fetchAdminSnapshot,
-  getCoreLabPayload,
+  getPayloadClient,
   revalidateStoreAndAdmin,
 } from "@/lib/cms-server";
 
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     }
 
     const data = validation.data;
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
 
     // Simpan peta media URL -> media ID sebelum mengganti koleksi konten agar foto Vercel Blob tetap tertaut
     const mediaRes = await payload.find({
@@ -274,6 +274,19 @@ export async function POST(request: Request) {
     await payload.updateGlobal({
       slug: "site-settings",
       data: {
+        brandName: data.siteSettings.brandName,
+        siteTitle: data.siteSettings.siteTitle,
+        tagline: data.siteSettings.tagline,
+        metaDescription: data.siteSettings.metaDescription,
+        whatsappNumber: data.siteSettings.whatsappNumber,
+        whatsappMessage: data.siteSettings.whatsappMessage,
+        businessEmail: data.siteSettings.businessEmail || undefined,
+        storeAddress: data.siteSettings.storeAddress,
+        operatingHours: data.siteSettings.operatingHours,
+        socialInstagram: data.siteSettings.socialInstagram,
+        socialTiktok: data.siteSettings.socialTiktok,
+        socialTokopedia: data.siteSettings.socialTokopedia,
+        socialShopee: data.siteSettings.socialShopee,
         announcementText: data.siteSettings.announcementText,
         announcementActive: data.siteSettings.announcementActive,
         promoStrip: data.siteSettings.promoStrip,
@@ -285,6 +298,12 @@ export async function POST(request: Request) {
         trustItems: data.siteSettings.trustItems.map((t) => ({
           title: t.title,
           description: t.description,
+        })),
+        footerDescription: data.siteSettings.footerDescription,
+        footerCopyright: data.siteSettings.footerCopyright,
+        storeFaqs: data.siteSettings.storeFaqs.map((f) => ({
+          question: f.question,
+          answer: f.answer,
         })),
       },
     });

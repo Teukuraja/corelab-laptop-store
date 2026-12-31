@@ -5,7 +5,7 @@ import { mapCoupon } from "@/lib/cms-mapper";
 import {
   apiError,
   assertAdminApiAuth,
-  getCoreLabPayload,
+  getPayloadClient,
   revalidateStoreAndAdmin,
   toNumericId,
 } from "@/lib/cms-server";
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
 
     const input = parsed.data;
     const code = input.code.trim().toUpperCase().replace(/\s+/g, "");
-    const payload = await getCoreLabPayload();
+    const payload = await getPayloadClient();
     const existingId = input.id ? toNumericId(input.id) : null;
 
     const dup = await payload.find({

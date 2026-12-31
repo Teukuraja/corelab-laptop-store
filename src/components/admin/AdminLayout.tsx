@@ -14,6 +14,7 @@ import {
   Package,
   ReceiptText,
   Tags,
+  UserCog,
 } from "lucide-react";
 
 import { FlaptopWordmark } from "@/components/layout/Logo";
@@ -31,6 +32,7 @@ const NAV = [
   { href: "/panel-flaptop/pesanan", label: "Pesanan", icon: ReceiptText, exact: false },
   { href: "/panel-flaptop/ulasan", label: "Ulasan", icon: MessageSquareText, exact: false },
   { href: "/panel-flaptop/konten", label: "Konten & Promo", icon: Megaphone, exact: false },
+  { href: "/panel-flaptop/akun", label: "Akun Admin", icon: UserCog, exact: false },
   { href: "/panel-flaptop/data", label: "Data & Export", icon: Database, exact: false },
 ] as const;
 
