@@ -24,7 +24,7 @@ const hasValidBlobToken = /^vercel_blob_rw_[a-z\d]+_[a-z\d]+$/i.test(rawBlobToke
 
 export default buildConfig({
   routes: {
-    // Payload Native Admin dipasang di /cms agar Custom Admin CoreLab tetap 1-ke-1 di /admin/*
+    // Payload Native Admin dipasang di /cms sementara Custom Admin berada di /panel-flaptop/*
     admin: "/cms",
   },
   admin: {

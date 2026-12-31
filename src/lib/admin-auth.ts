@@ -10,27 +10,39 @@ export interface CustomAdminAuthResult {
 }
 
 /**
- * Guard berbasis env untuk Custom Admin UI (/admin/*) dan API-nya.
- * Set ENABLE_CUSTOM_ADMIN_AUTH="true" saat produksi agar mewajibkan login Payload (/cms).
+ * Guard berbasis env untuk Custom Admin UI (/panel-flaptop/*) dan API-nya (/api/admin/*).
+ * Set ENABLE_CUSTOM_ADMIN_AUTH="true" agar mewajibkan login satu pintu Payload (cookie payload-token).
  */
 export function isCustomAdminAuthEnabled(): boolean {
   return process.env.ENABLE_CUSTOM_ADMIN_AUTH === "true";
+}
+
+export async function getAuthenticatedAdminUser(
+  incomingHeaders?: Headers,
+): Promise<TypedUser | null> {
+  try {
+    const hdrs = incomingHeaders ?? (await nextHeaders());
+    const payload = await getPayload({ config });
+    const { user } = await payload.auth({ headers: hdrs });
+    return user ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function checkCustomAdminAuth(
   incomingHeaders?: Headers,
 ): Promise<CustomAdminAuthResult> {
   if (!isCustomAdminAuthEnabled()) {
-    return { authorized: true, authEnforced: false, user: null };
+    const user = await getAuthenticatedAdminUser(incomingHeaders);
+    return { authorized: true, authEnforced: false, user };
   }
 
-  const hdrs = incomingHeaders ?? (await nextHeaders());
-  const payload = await getPayload({ config });
-  const { user } = await payload.auth({ headers: hdrs });
+  const user = await getAuthenticatedAdminUser(incomingHeaders);
 
   return {
     authorized: Boolean(user),
     authEnforced: true,
-    user: user ?? null,
+    user,
   };
 }

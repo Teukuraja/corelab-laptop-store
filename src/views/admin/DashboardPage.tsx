@@ -137,7 +137,7 @@ export function DashboardPage() {
           description="Varian yang perlu segera diisi ulang"
           action={
             <Link
-              href="/admin/produk"
+              href="/panel-flaptop/produk"
               className="shrink-0 text-xs text-muted-foreground hover:text-foreground"
             >
               Kelola
@@ -176,7 +176,7 @@ export function DashboardPage() {
         title="Pesanan Terbaru"
         action={
           <Link
-            href="/admin/pesanan"
+            href="/panel-flaptop/pesanan"
             className="shrink-0 text-xs text-muted-foreground hover:text-foreground"
           >
             Lihat semua

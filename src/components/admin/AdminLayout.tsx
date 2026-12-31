@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState, type ReactNode } from "react";
 import {
   ArrowLeft,
   Database,
   ExternalLink,
   LayoutDashboard,
+  LogOut,
   Megaphone,
   MessageSquareText,
   Package,
   ReceiptText,
   Tags,
 } from "lucide-react";
-import type { ReactNode } from "react";
 
 import { FlaptopWordmark } from "@/components/layout/Logo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -24,30 +25,54 @@ import { cn } from "@/lib/utils";
 import type { OrderStatus, PublishStatus } from "@/types/cms";
 
 const NAV = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
-  { href: "/admin/produk", label: "Produk", icon: Package, exact: false },
-  { href: "/admin/taksonomi", label: "Merek & Kategori", icon: Tags, exact: false },
-  { href: "/admin/pesanan", label: "Pesanan", icon: ReceiptText, exact: false },
-  { href: "/admin/ulasan", label: "Ulasan", icon: MessageSquareText, exact: false },
-  { href: "/admin/konten", label: "Konten & Promo", icon: Megaphone, exact: false },
-  { href: "/admin/data", label: "Data & Export", icon: Database, exact: false },
+  { href: "/panel-flaptop", label: "Dashboard", icon: LayoutDashboard, exact: true },
+  { href: "/panel-flaptop/produk", label: "Produk", icon: Package, exact: false },
+  { href: "/panel-flaptop/taksonomi", label: "Merek & Kategori", icon: Tags, exact: false },
+  { href: "/panel-flaptop/pesanan", label: "Pesanan", icon: ReceiptText, exact: false },
+  { href: "/panel-flaptop/ulasan", label: "Ulasan", icon: MessageSquareText, exact: false },
+  { href: "/panel-flaptop/konten", label: "Konten & Promo", icon: Megaphone, exact: false },
+  { href: "/panel-flaptop/data", label: "Data & Export", icon: Database, exact: false },
 ] as const;
 
-export function AdminLayout({ children }: { children: ReactNode }) {
+export function AdminLayout({
+  children,
+  userEmail,
+}: {
+  children: ReactNode;
+  userEmail?: string | null;
+}) {
   const pathname = usePathname() ?? "";
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const isActive = (href: string, exact: boolean) =>
     exact ? pathname === href : pathname.startsWith(href);
+
+  const handleLogout = async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await fetch("/api/users/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+    } finally {
+      window.location.assign("/panel-flaptop/login");
+    }
+  };
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
       <aside className="hidden border-r bg-card lg:block">
         <div className="sticky top-0 flex h-screen flex-col p-4">
           <div className="flex items-center gap-2 px-2 py-2">
-            <Link href="/admin" aria-label="FLAPTOP CMS" className="inline-flex items-center gap-2">
+            <Link
+              href="/panel-flaptop"
+              aria-label="FLAPTOP Admin"
+              className="inline-flex items-center gap-2"
+            >
               <FlaptopWordmark className="text-[20px]" />
               <span className="rounded border px-1.5 py-0.5 text-[10px] text-muted-foreground">
-                CMS
+                Admin
               </span>
             </Link>
           </div>
@@ -73,17 +98,28 @@ export function AdminLayout({ children }: { children: ReactNode }) {
             })}
           </nav>
 
-          <div className="mt-auto space-y-2 border-t pt-4">
+          <div className="mt-auto space-y-1.5 border-t pt-4">
+            {userEmail && (
+              <p className="truncate px-2 pb-1 text-[11px] text-muted-foreground" title={userEmail}>
+                {userEmail}
+              </p>
+            )}
             <Link
               href="/cms"
               className="flex items-center justify-between rounded-md px-2 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
-              <span>Payload Native (/cms)</span>
-              <ExternalLink className="size-3.5" />
+              <span>Database Lanjutan (CMS)</span>
+              <ExternalLink className="size-3.5 shrink-0" />
             </Link>
-            <p className="px-2 text-[11px] text-muted-foreground">
-              Tersambung langsung ke Neon PostgreSQL &amp; Vercel Blob.
-            </p>
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              disabled={loggingOut}
+              className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
+            >
+              <LogOut className="size-3.5 shrink-0" />
+              <span>{loggingOut ? "Keluar…" : "Logout"}</span>
+            </button>
           </div>
         </div>
       </aside>
@@ -92,18 +128,30 @@ export function AdminLayout({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur-md">
           <div className="flex h-14 items-center justify-between gap-2 px-4 sm:px-8">
             <Link
-              href="/admin"
-              aria-label="FLAPTOP CMS"
+              href="/panel-flaptop"
+              aria-label="FLAPTOP Admin"
               className="inline-flex items-center gap-2 lg:hidden"
             >
               <FlaptopWordmark className="text-[19px]" />
               <span className="rounded border px-1.5 py-0.5 text-[10px] text-muted-foreground">
-                CMS
+                Admin
               </span>
             </Link>
             <span className="hidden text-sm text-muted-foreground lg:block">Panel Admin</span>
             <div className="flex items-center gap-1">
               <ThemeToggle />
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                aria-label="Logout"
+                title="Logout"
+                disabled={loggingOut}
+                onClick={() => void handleLogout()}
+              >
+                <LogOut className="size-4" />
+              </Button>
               <Button variant="outline" size="sm" asChild>
                 <Link href="/">
                   <ArrowLeft /> Kembali ke Toko
@@ -131,6 +179,13 @@ export function AdminLayout({ children }: { children: ReactNode }) {
                 </Link>
               );
             })}
+            <Link
+              href="/cms"
+              className="flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs text-muted-foreground"
+            >
+              <ExternalLink className="size-3.5" />
+              Database Lanjutan (CMS)
+            </Link>
           </nav>
         </header>
         <main className="px-4 py-8 sm:px-8">{children}</main>

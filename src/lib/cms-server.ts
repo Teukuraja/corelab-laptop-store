@@ -59,7 +59,7 @@ export async function fetchStorefrontSnapshot(payload?: Payload): Promise<CmsDat
   };
 }
 
-/** Snapshot penuh untuk Custom Admin (/admin/*) termasuk draft & orders. */
+/** Snapshot penuh untuk Custom Admin (/panel-flaptop/*) termasuk draft & orders. */
 export async function fetchAdminSnapshot(payload?: Payload): Promise<CmsDataSnapshot> {
   const p = payload ?? (await getCoreLabPayload());
   return fetchFullCmsSnapshot(p);
@@ -109,7 +109,7 @@ export async function assertAdminApiAuth(request: Request): Promise<NextResponse
   const auth = await checkCustomAdminAuth(request.headers);
   if (!auth.authorized) {
     return NextResponse.json(
-      { error: "Akses admin memerlukan login Payload CMS (/cms)." },
+      { error: "Akses admin memerlukan login (/panel-flaptop/login)." },
       { status: 401 },
     );
   }
@@ -130,13 +130,13 @@ export function revalidateStoreAndAdmin(extraSlug?: string) {
     "/bandingkan",
     "/favorit",
     "/lacak-pesanan",
-    "/admin",
-    "/admin/produk",
-    "/admin/taksonomi",
-    "/admin/pesanan",
-    "/admin/ulasan",
-    "/admin/konten",
-    "/admin/data",
+    "/panel-flaptop",
+    "/panel-flaptop/produk",
+    "/panel-flaptop/taksonomi",
+    "/panel-flaptop/pesanan",
+    "/panel-flaptop/ulasan",
+    "/panel-flaptop/konten",
+    "/panel-flaptop/data",
   ];
   for (const p of paths) {
     revalidatePath(p);

@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { ProductsPage } from "@/views/admin/ProductsPage";
 
 export const metadata: Metadata = {
-  title: "Produk — CoreLab CMS",
-  description: "Kelola produk, varian, stok, dan foto CoreLab.",
+  title: "Produk — FLAPTOP Admin",
+  description: "Kelola produk, varian, stok, dan foto.",
 };
 
 export default function Page() {
