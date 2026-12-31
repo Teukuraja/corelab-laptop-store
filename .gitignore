@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build & cache
+.next/
+out/
+build/
+next-env.d.ts
+
+# Vercel CLI local link (WAJIB untuk akun Vercel baru via CLI)
+.vercel
+
+# Environment variables (tetap commit .env.example)
+.env
+.env*
+!.env.example
+
+# Local downloaded seed images (upload ke Vercel Blob lewat script seed)
+seed-assets/products/*.jpg
+seed-assets/products/*.jpeg
+seed-assets/products/*.png
+seed-assets/products/*.webp
+
+# Logs & OS/Editor
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+*.tsbuildinfo
+.vscode/*
+!.vscode/extensions.json
+.idea/
